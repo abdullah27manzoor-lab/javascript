@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Chat Bot</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8f0fe;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .chatbox {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        #messages {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid gray;
+            padding: 10px;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 65%;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chatbox">
+        <h2>My Chat Bot 🤖</h2>
+
+        <div id="messages"></div>
+
+        <input type="text" id="userInput"
+        placeholder="Type your message">
+
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let input = document.getElementById("userInput");
+            let message = input.value.toLowerCase().trim();
+            let chat = document.getElementById("messages");
+
+            if (message === "") {
+                return;
+            }
+
+            chat.innerHTML += "<p><b>You:</b> " + message + "</p>";
+
+            let reply = "";
+
+            if (message.includes("hello") || message.includes("hi")) {
+                reply = "Hello! How can I help you?";
+            }
+            else if (message.includes("name")) {
+                reply = "I am your Chat Bot!";
+            }
+            else if (message.includes("how are you")) {
+                reply = "I am fine. Thank you!";
+            }
+            else if (message.includes("bye")) {
+                reply = "Goodbye! Have a nice day!";
+            }
+            else {
+                reply = "Sorry! I don't understand.";
+            }
+
+            chat.innerHTML += "<p><b>Bot:</b> " + reply + "</p>";
+
+            input.value = "";
+            chat.scrollTop = chat.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
